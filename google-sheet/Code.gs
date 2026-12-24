@@ -1,5 +1,5 @@
 /*
-  HOME BOOK FINDER - version 7 (closet and library)
+  HOME BOOK FINDER - version 8 (every book needs a category)
   Paste this whole file into Extensions > Apps Script in your Google Sheet.
   You never need to edit anything below.
 */
@@ -7,9 +7,14 @@ var HEAD = ['ID', 'Side', 'Shelf', 'Row', 'Position', 'Title', 'Author', 'Catego
 var SHELVES = { A: 3, B: 4, G: 4 }; // closet sides A and B, library in the gallery G
 var MAX_ROWS = 9;
 var SHELF_HEAD = ['Side', 'Shelf', 'Rows', 'Changes'];
-var DEFAULT_CATEGORIES = ['Hrvatska knji\u017eevnost', 'Strana knji\u017eevnost', 'Krimi\u0107i i trileri', 'Fantastika i SF',
-  'Poezija i drama', 'Dje\u010dje i mladi', 'Povijest', 'Biografije', 'Religija i filozofija', 'Psihologija i zdravlje',
-  'Znanost i priroda', 'Umjetnost', 'Kuhanje i dom', 'Putovanja', 'Priru\u010dnici i rje\u010dnici', 'Ostalo'];
+var DEFAULT_CATEGORIES = ['Hrvatska knji\u017eevnost', 'Poezija i \u010dakavska knji\u017eevnost', 'Knji\u017eevnost iz regije', 'Svjetski klasici',
+  'Strani romani 20. stolje\u0107a', 'Ljubavni romani', 'Krimi\u0107i i trileri', 'Fantastika i SF',
+  'Vesterni i pustolovni romani', 'Dje\u010dje knjige i stripovi', 'Biografije i memoari', 'Krk i Ba\u0161ka: knjige',
+  'Krk i Ba\u0161ka: glasila i bilteni', 'Hrvatska povijest', 'Svjetska povijest i kulture', 'Vjera i duhovnost',
+  'Slikari: monografije', 'Umjetnost', 'Glazba i ples', 'Atlasi i karte', 'Zemlje i putovanja',
+  'Enciklopedije', 'Jezik, rje\u010dnici i leksikoni', '\u0160kola i ud\u017ebenici', 'Priroda, znanost i tehnika',
+  'Zdravlje i obitelj', 'Sport i igre', 'Ru\u010dni rad i dom', 'Obiteljski albumi i zapisi'];
+var NO_CATEGORY = 'Needs a category'; // shown for lines typed into the sheet without a category
 
 /* ---------- Menu inside the Google Sheet ---------- */
 function onOpen() {
@@ -147,7 +152,7 @@ function changeRows(pin, side, shelf, add, seen) {
 function renameCategory(pin, from, to) {
   return change_(pin, function (books, ss) {
     to = text_(to, 60);
-    if (!to) throw new Error('Please type a name.');
+    if (noCategory_(to)) throw new Error('Please type another name.');
     var s = ss.getSheetByName('Categories'), names = categories_(ss), i = names.indexOf(from);
     if (i < 0) throw new Error('That category no longer exists.');
     names[i] = to;
@@ -182,6 +187,7 @@ function change_(pin, fn) {
       if (result === 'rows') sort_(books); else renumber_(books); // a row change keeps position numbers
       try {
         write_(ss, books);
+        addCategories_(ss, books);
         if (result === 'rows') writeShelves_(ss, shelves);
         SpreadsheetApp.flush();
       } catch (e) { // put everything back, so a change is saved completely or not at all
@@ -252,7 +258,7 @@ function read_(ss) {
   s.getRange(2, 1, n, HEAD.length).getDisplayValues().forEach(function (v, i) {
     if (!v.slice(1).join('').trim()) return;
     out.push({ id: v[0] || 'line' + (i + 2) + '-' + v.join('').length, side: v[1].trim().toUpperCase(), shelf: digits_(v[2]), row: digits_(v[3]),
-      position: digits_(v[4]), title: v[5], author: v[6], category: v[7] || 'Ostalo', status: v[8] || 'Check' });
+      position: digits_(v[4]), title: v[5], author: v[6], category: v[7].trim() || NO_CATEGORY, status: v[8] || 'Check' });
   });
   return out;
 }
@@ -284,9 +290,20 @@ function text_(v, max) {
 function clean_(b) {
   var status = ['Sure', 'Check', 'Unreadable'].indexOf(b.status) < 0 ? 'Check' : b.status;
   var n = { id: String(b.id || '').replace(/[^\w-]/g, '').slice(0, 40) || Utilities.getUuid(), side: b.side, shelf: b.shelf, row: b.row,
-    title: text_(b.title, 300), author: text_(b.author, 200), category: text_(b.category, 60) || 'Ostalo', status: status };
+    title: text_(b.title, 300), author: text_(b.author, 200), category: text_(b.category, 60), status: status };
+  if (noCategory_(n.category)) throw new Error('Please choose a category for "' + (n.title || 'this book') + '", or create a new one.');
   if (!n.title) { if (status === 'Sure') throw new Error('A book needs a title.'); n.title = '(unreadable)'; }
   return n;
+}
+function noCategory_(c) { return !c || c === NO_CATEGORY || /^ostalo$/i.test(c); }
+/* A category used by a book is always in the list too */
+function addCategories_(ss, books) {
+  var names = categories_(ss), n = names.length;
+  books.forEach(function (b) { if (!noCategory_(b.category) && names.indexOf(b.category) < 0) names.push(b.category); });
+  if (names.length > n) {
+    var s = ss.getSheetByName('Categories') || ss.insertSheet('Categories');
+    s.getRange(1, 1, names.length, 1).setValues(names.map(function (x) { return [x]; }));
+  }
 }
 function place_(b, shelves, seen) {
   b.side = String(b.side || '').toUpperCase(); b.shelf = Number(b.shelf); b.row = Number(b.row);
