@@ -58,6 +58,7 @@ label.tick{display:flex;gap:12px;align-items:center;color:var(--ink);font-size:1
 #nav{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:max(14px,calc(var(--bot) - 6px));width:min(390px,calc(100% - 40px));height:64px;padding:4px;border-radius:32px;background:var(--glass);-webkit-backdrop-filter:saturate(1.9) blur(26px);backdrop-filter:saturate(1.9) blur(26px);box-shadow:0 8px 32px rgba(0,0,0,.16),0 1px 4px rgba(0,0,0,.08),inset 0 0 0 .7px var(--rim);display:flex}
 #nav button{flex:1;min-width:0;min-height:0;height:56px;border-radius:28px;background:none;padding:6px 2px 5px;font-size:12px;line-height:1.1;font-weight:600;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:background .25s,color .25s}
 #nav button[aria-current=page]{color:var(--accent);background:var(--fill)}#nav button:focus-visible{outline-offset:-3px}
+.places{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 18px}.places button{display:flex;align-items:center;gap:12px;text-align:left;min-height:68px;padding:10px 14px;border-radius:22px;background:var(--card)}.places button{min-width:0;flex-wrap:wrap;gap:6px 12px}.places b{display:block;font-weight:600;line-height:1.2}.places small{display:block;color:var(--soft);font-weight:400;font-size:.86rem;margin-top:1px}.places svg.i{width:36px;height:36px;padding:7px;border-radius:11px;background:var(--fill);color:var(--soft)}.places button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}.places button[aria-pressed=true] svg.i{background:var(--accent);color:var(--on)}
 .shelf{margin:0 -20px 26px}.more-h{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;background:none;border-radius:0;padding:6px 20px;text-align:left}.more-h b{display:block;font-size:1.3rem;line-height:1.2;letter-spacing:-.018em;font-weight:700}.more-h small{display:block;color:var(--soft);font-size:.9rem;font-weight:400;margin-top:2px}.none{color:var(--soft);padding:0 20px}
 .seg{display:flex;background:var(--fill);border-radius:22px;padding:3px;margin:8px 0 20px}.seg button{flex:1;min-width:0;min-height:40px;border-radius:19px;background:none;padding:4px 6px;font-size:.93rem;line-height:1.15;font-weight:500}.seg.two{border-radius:27px}.seg.two button{min-height:50px;border-radius:24px}.seg small{display:block;color:var(--soft);font-weight:400;font-size:.78rem;margin-top:1px}.seg button[aria-pressed=true]{background:var(--seg);font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.1),0 0 1px rgba(0,0,0,.2)}
 @media(prefers-color-scheme:dark){.seg button[aria-pressed=true] small{color:#e2e2e6}}
@@ -76,7 +77,7 @@ label.tick{display:flex;gap:12px;align-items:center;color:var(--ink);font-size:1
 .hint{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:22px;padding:14px;margin:4px 0 14px}.hint img{border-radius:12px;flex:none}.hint div{flex:1}.hint b{font-weight:600}.hint p{margin:2px 0 0;color:var(--soft);font-size:.9rem}.hint div button{min-height:44px;margin-top:8px;background:var(--accent);color:var(--on)}
 .place{display:flex;gap:20px;align-items:center;margin:18px 0 0;background:var(--card);border-radius:24px;padding:20px}
 .place strong{display:block;font-size:1.5rem;line-height:1.12;letter-spacing:-.022em;margin-bottom:8px}.place p{margin:3px 0;font-size:1.04rem}
-.map{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:92px;flex:none}.map div div{background:var(--solid);border-radius:4px;flex:1}.map>div{display:flex;flex-direction:column;gap:4px;height:112px}.map div .on{background:var(--accent)}.map p{text-align:center;font-size:12px;line-height:1;margin:2px 0 0;color:var(--soft)}
+.map{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:92px;flex:none}.map div div{background:var(--solid);border-radius:4px;flex:1}.map>div{display:flex;flex-direction:column;gap:4px;height:112px}.map.one{grid-template-columns:1fr}.map div .on{background:var(--accent)}.map p{text-align:center;font-size:12px;line-height:1;margin:2px 0 0;color:var(--soft)}
 .tip{background:var(--tint);border-radius:20px;padding:13px 18px;margin:12px 0 0}
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-width:760px;max-height:calc(100% - var(--top) - 12px);margin:auto auto 0;border-radius:34px 34px 0 0;overflow:auto;overscroll-behavior:contain;transition:transform .25s;scrollbar-width:none}dialog::-webkit-scrollbar{display:none}
 dialog::backdrop{background:rgba(0,0,0,.36)}.in{padding:0 20px calc(28px + var(--bot))}.in .spines{margin:20px -20px 22px}
@@ -84,7 +85,7 @@ dialog::backdrop{background:rgba(0,0,0,.36)}.in{padding:0 20px calc(28px + var(-
 .top h2{margin:0;padding-top:5px;font-size:1.55rem;line-height:1.14;letter-spacing:-.022em;overflow-wrap:anywhere}
 .x{flex:none;width:44px;min-height:44px;padding:0;border-radius:50%;color:var(--soft)}.x svg.i{margin:auto;width:19px;height:19px;stroke-width:2.4}
 .acts{display:flex;flex-direction:column;gap:10px;margin:22px 0 0}
-.three{display:grid;grid-template-columns:.8fr 1fr 1.15fr;gap:10px;align-items:end}.three select{padding-left:13px}
+.three{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}.three select{padding-left:13px}
 .srow{display:flex;align-items:center;gap:10px;padding:11px 14px 11px 18px;position:relative}.srow div{flex:1}.srow b{font-weight:600}.srow small{display:block;color:var(--soft);font-size:.86rem;margin-top:1px}.srow button{width:48px;min-height:44px;padding:0;font-size:1.35rem;line-height:1;font-weight:500;color:var(--accent)}
 .plan{margin:14px 0;padding:14px 18px 14px 36px;background:var(--card);border-radius:22px}.plan li{margin:6px 0}
 .msg{padding:14px 18px;border-radius:20px;background:var(--warnbg);color:var(--warn);margin:14px 0;overflow-wrap:anywhere}.msg.ok{background:var(--tint);color:var(--ink)}.msg button{display:block;margin-top:10px}
@@ -105,14 +106,15 @@ textarea{min-height:180px;font-size:16px!important}
 <script>
 (function(){
 var API='https://script.google.com/macros/s/AKfycbzwWPpcgZ4zPlbYb4GjEhtsgrNnslWOZryF8nO-31A21xZRVkyTY9gASoCxl23KIBI/exec';
-var SH={A:3,B:4},$=function(i){return document.getElementById(i)};
-var S={twins:{},dup:false,books:[],cats:[],shelves:{},tab:'Search',side:'A',q:'',cat:'',open:null,row:null,check:false,pin:'',loaded:false,error:''};
+/* Places: the closet has sides A and B, the library in the gallery is G */
+var SH={A:3,B:4,G:4},STORE={C:{name:'Closet',the:'the closet',sides:['A','B'],icon:'closet'},G:{name:'Library',the:'the library',sides:['G'],icon:'tags'}},$=function(i){return document.getElementById(i)};
+var S={twins:{},dup:false,books:[],cats:[],shelves:{},tab:'Search',side:'A',store:'C',q:'',cat:'',open:null,row:null,check:false,pin:'',loaded:false,error:''};
 var COL=['#17735a','#b23a48','#2f67b8','#7a4bb0','#c0417a','#b0620a','#80603a','#1f7a8c','#5560a8','#4b7f2f','#1779a8','#bd4f2b','#8a6a12','#2c8264','#66707a','#8c5a5a','#3a66a0','#994fa0','#a8435f','#5a7a1e','#9c602c','#22776a','#7461ad','#b34a3f','#41769b','#87691a','#627c4c'];
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 function el(t,a){var e=document.createElement(t),i,c;for(i in a||{}){if(i==='on')e.addEventListener('click',a.on);else if(i==='text')e.textContent=a.text;else if(i in e&&i!=='list'&&i!=='style')e[i]=a[i];else e.setAttribute(i,a[i])}
  for(i=2;i<arguments.length;i++){c=arguments[i];if(c!=null)e.append(c)}return e}
 function uid(){return 'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,9)}
-var ICON={stack:'<rect x="4" y="8" width="11" height="13" rx="2"/><path d="M8 4.500h9.500a2 2 0 0 1 2 2V17"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/>',tags:'<path d="M5 4v16M9.5 4v16M14 4v16"/><path d="m17.2 5.2 3.3 14.4"/>',manage:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',go:'<path d="m9 5 7 7-7 7"/>',back:'<path d="m15 5-7 7 7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',list:'<path d="M12 4v11M7.5 10.5 12 15l4.500-4.500M5 20h14"/>',rows:'<path d="M4 6h16M4 12h16M4 18h16"/>',check:'<circle cx="12" cy="12" r="8.500"/><path d="m8.300 12.300 2.600 2.600 5-5.500"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',pen:'<path d="m5 19 1-4L16.500 4.500l3 3L9 18z"/>',move:'<path d="M4 12h16M15 7l5 5-5 5"/>',bin:'<path d="M5 7h14M10 7V4.500h4V7M7 7l1 13h8l1-13"/>'};
+var ICON={closet:'<rect x="4" y="3" width="16" height="16" rx="2.500"/><path d="M12 3v16M9.300 10v2.500M14.700 10v2.500M7 19v2M17 19v2"/>',stack:'<rect x="4" y="8" width="11" height="13" rx="2"/><path d="M8 4.500h9.500a2 2 0 0 1 2 2V17"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/>',tags:'<path d="M5 4v16M9.5 4v16M14 4v16"/><path d="m17.2 5.2 3.3 14.4"/>',manage:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',go:'<path d="m9 5 7 7-7 7"/>',back:'<path d="m15 5-7 7 7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',list:'<path d="M12 4v11M7.5 10.5 12 15l4.500-4.500M5 20h14"/>',rows:'<path d="M4 6h16M4 12h16M4 18h16"/>',check:'<circle cx="12" cy="12" r="8.500"/><path d="m8.300 12.300 2.600 2.600 5-5.500"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',pen:'<path d="m5 19 1-4L16.500 4.500l3 3L9 18z"/>',move:'<path d="M4 12h16M15 7l5 5-5 5"/>',bin:'<path d="M5 7h14M10 7V4.500h4V7M7 7l1 13h8l1-13"/>'};
 function icon(n,c){var t=document.createElement('template');t.innerHTML='<svg class="i '+(c||'')+'" viewBox="0 0 24 24" aria-hidden="true">'+ICON[n]+'</svg>';return t.content.firstChild}
 function cell(ic,t,on,o){o=o||{};return el('button',{className:'cell'+(o.bad?' bad':''),on:on},el('span',{className:'app',style:o.c?'background:'+o.c:''},icon(ic)),el('span',{},o.sub?el('b',{text:t}):t,o.sub?el('span',{className:'au',text:o.sub}):null),o.num!=null?el('span',{className:'num',text:o.num}):null,icon('go','go'))}
 function plural(n){return n+(n===1?' book':' books')}
@@ -120,10 +122,13 @@ function ord(n){var t=n%100;return n+(t>10&&t<14?'th':['th','st','nd','rd'][n%10
 function key(b){return b.side+b.shelf+'-R'+b.row}
 function code(b){return key(b)+'-'+(b.position<10?'0':'')+b.position}
 function shelf(k){return S.shelves[k]||{rows:1,seen:''}}
+function storeOf(b){return b.side==='G'?'G':'C'}
+function sideName(s){return s==='G'?'Library':'Side '+s}
+function shelfName(k){return k[0]==='G'?'Library shelf '+k[1]:k}
 function rown(r,n){return r===1?'Front row':r===n?'Back row':n===3?'Middle row':ord(r)+' row'}
 function rowsText(n){return n+(n===1?' row':' rows')}
 function hasPlace(b){return SH[b.side]>=b.shelf&&b.shelf>0&&b.row>=1&&b.row<=shelf(b.side+b.shelf).rows}
-function where(b,full){if(!hasPlace(b))return 'Place not set';if(!full&&S.tab==='Search'&&S.row)return ord(b.position)+' from the left';return 'Side '+b.side+', shelf '+b.shelf+', '+rown(b.row,shelf(b.side+b.shelf).rows).toLowerCase()+', '+ord(b.position)}
+function where(b,full){if(!hasPlace(b))return 'Place not set';if(!full&&S.tab==='Search'&&S.row)return ord(b.position)+' from the left';var n=shelf(b.side+b.shelf).rows;return sideName(b.side)+', shelf '+b.shelf+', '+(n>1?rown(b.row,n).toLowerCase()+', '+ord(b.position):ord(b.position)+' from left')}
 function color(c){var i=S.cats.indexOf(c);return COL[(i<0?15:i)%COL.length]}
 /* Search without Croatian letters: đ matches d and dj */
 function fold(s,dj){return String(s).toLowerCase().replace(/đ/g,dj?'dj':'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
@@ -134,7 +139,7 @@ function copiesText(n){return n+' copies'}
 function index(){S.twins={};S.books.forEach(function(b){var k=twin(b);if(k)(S.twins[k]=S.twins[k]||[]).push(b)});S.books.forEach(function(b){b.t=' '+fold(b.title);b.h=b.t+' '+fold(b.author);b.t+=' '+fold(b.title,1);b.h+=b.t+' '+fold(b.author,1)})}
 function dist(a,b,max){if(Math.abs(a.length-b.length)>max)return 9;var o,p=[],c,i,j;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){c=[i];for(j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c[j]=Math.min(c[j],o[j-2]+1)}o=p;p=c}return p[b.length]}
 function search(q){
- var pool=S.books.filter(function(b){return !S.cat||b.category===S.cat}),m=/^([ab])\s*([1-4])(?:\s*-?\s*r(\d)(?:\s*-\s*(\d+))?)?$/i.exec(q.trim());
+ var pool=S.books.filter(function(b){return !S.cat||b.category===S.cat}),m=/^([abg])\s*([1-4])(?:\s*-?\s*r(\d)(?:\s*-\s*(\d+))?)?$/i.exec(q.trim());
  if(m)return{hits:pool.filter(function(b){return b.side===m[1].toUpperCase()&&b.shelf==m[2]&&(!m[3]||b.row==m[3])&&(!m[4]||b.position==+m[4])})};
  var a=fold(q).split(' ').filter(Boolean),d=fold(q,1).split(' ').filter(Boolean);
  if(!a.length)return{hits:S.cat?byTitle(pool):[]};
@@ -167,7 +172,7 @@ function card(b){return el('button',{className:'cell book',on:function(){show(b.
 function cards(l){var f=document.createDocumentFragment(),n=0,more=el('button',{className:'more',text:'Show more',on:step}),box=el('div',{className:'group'});function step(){l.slice(n,n+60).forEach(function(b){box.append(card(b))});n+=60;more.hidden=n>=l.length}step();f.append(box,more);return f}
 function spines(l,on,plain){var box=el('div',{className:'spines'+(on?' dim':'')+(plain?' plain':'')});l.forEach(function(b){var n=b.title.length,h=146+(n*13)%44,w=42+(n*7)%13,s=el('button',{className:'spine'+(b.id===on?' on':''),style:'--c:'+color(b.category)+';--h:'+h+'px;width:'+w+'px','aria-label':b.position+'. '+b.title,on:function(){if(b.id!==on)show(b.id)}},el('span',{className:'bk'},el('span',{text:b.title})),plain?null:el('i',{text:b.position}));box.append(s)});
  requestAnimationFrame(function(){var o=box.querySelector('.on');if(o)box.scrollLeft=o.offsetLeft-box.clientWidth/2+o.offsetWidth/2});return box}
-function map(b){var m=el('div',{className:'map','aria-hidden':'true'});['A','B'].forEach(function(s){var d=el('div');for(var i=1;i<=SH[s];i++)d.append(el('div',{className:b.side===s&&b.shelf===i?'on':''}));d.append(el('p',{text:s}));m.append(d)});return m}
+function map(b){var m=el('div',{className:'map'+(b.side==='G'?' one':''),'aria-hidden':'true'});STORE[storeOf(b)].sides.forEach(function(s){var d=el('div');for(var i=1;i<=SH[s];i++)d.append(el('div',{className:b.side===s&&b.shelf===i?'on':''}));d.append(el('p',{text:s==='G'?'Library':s}));m.append(d)});return m}
 function options(sel,list,val){list.forEach(function(x){var o=el('option',{value:x[0],text:x[1]});if(String(x[0])===String(val))o.selected=true;sel.append(o)});return sel}
 function field(t,i){return el('label',{},t,i)}
 
@@ -186,7 +191,7 @@ function show(id){
  var others=null; var b=S.books.filter(function(x){return x.id===id})[0];if(!b)return;var m=msg(),ok;
  var place,tip,strip,n;
  if(hasPlace(b)){n=shelf(b.side+b.shelf).rows;strip=rowOf(key(b));
-  place=el('div',{className:'place'},map(b),el('div',{},el('strong',{text:'Side '+b.side+', shelf '+b.shelf}),el('p',{text:rown(b.row,n)}),el('p',{text:ord(b.position)+' book from the left'})));
+  place=el('div',{className:'place'},map(b),el('div',{},el('strong',{text:sideName(b.side)+', shelf '+b.shelf}),b.side==='G'?el('p',{text:'In the gallery'}):null,n>1?el('p',{text:rown(b.row,n)}):null,el('p',{text:ord(b.position)+' book from the left'})));
   if(b.row>1){var f=0;for(var r=1;r<b.row;r++)f+=count(key({side:b.side,shelf:b.shelf,row:r}));if(f)tip=el('p',{className:'tip',text:b.row===2?'Take out the front row to reach it.':'Take out the '+(b.row-1)+' rows in front to reach it.'})}
  }else place=el('p',{className:'msg',text:'This book has no valid place. Use Move to set one.'});
  var tw=copies(b).filter(function(x){return x.id!==b.id});if(tw.length){others=group();tw.forEach(function(x){others.append(el('button',{className:'cell',on:function(){show(x.id)}},cover(x),el('span',{text:where(x,true)}),icon('go','go')))});others=el('div',{},el('h3',{text:tw.length===1?'The other copy':'The other copies'}),others,el('div',{className:'gap'}))}
@@ -196,11 +201,11 @@ function show(id){
    el('div',{className:'group'},cell('pen','Change details',function(){details(b)},{c:'#2f67b8'}),cell('move','Move',function(){move(b)},{c:'#b0620a'}),cell('bin','Remove',function(){remove(b)},{bad:1,c:'#c4303c'}))):null);
 }
 function placeFields(b){
- var s=options(el('select'),[['A','A'],['B','B']],b.side||'A'),h=el('select'),r=el('select'),sh=S.shelves,p=el('input',{type:'number',inputMode:'numeric',min:1,placeholder:'Empty = last in the row',value:b.position||''});
+ var s=options(el('select'),[['A','Closet, side A'],['B','Closet, side B'],['G','Library in the gallery']],b.side||(S.store==='G'?'G':S.side)),h=el('select'),r=el('select'),sh=S.shelves,p=el('input',{type:'number',inputMode:'numeric',min:1,placeholder:'Empty = last in the row',value:b.position||''});
  function fill(v){h.replaceChildren();for(var i=1,a=[];i<=SH[s.value];i++)a.push([i,String(i)]);options(h,a,v);rows(r.value||b.row||1)}
- function rows(v){var n=(sh[s.value+h.value]||{rows:1}).rows,a=[];r.replaceChildren();for(var i=1;i<=n;i++)a.push([i,i===1?'1 front':i===n?i+' back':String(i)]);options(r,a,Math.min(v,n))}
+ function rows(v){var n=(sh[s.value+h.value]||{rows:1}).rows,a=[];r.replaceChildren();for(var i=1;i<=n;i++)a.push([i,n===1?'1':i===1?'1 front':i===n?i+' back':String(i)]);options(r,a,Math.min(v,n))}
  fill(b.shelf||1);s.addEventListener('change',function(){fill(h.value)});h.addEventListener('change',function(){rows(r.value)});
- return{ui:el('div',{},el('div',{className:'three'},field('Side',s),field('Shelf from top',h),field('Row',r)),field('Position from the left',p)),get:function(){return{side:s.value,shelf:+h.value,row:+r.value,position:+p.value||0,seen:(sh[s.value+h.value]||{}).seen}}}}
+ return{ui:el('div',{},field('Place',s),el('div',{className:'three'},field('Shelf from top',h),field('Row',r)),field('Position from the left',p)),get:function(){return{side:s.value,shelf:+h.value,row:+r.value,position:+p.value||0,seen:(sh[s.value+h.value]||{}).seen}}}}
 function details(b,isNew){
  var t=el('input',{value:b.title||'',autocomplete:'off'}),a=el('input',{value:b.author||'',autocomplete:'off'}),cs=S.cats.slice();if(b.category&&cs.indexOf(b.category)<0)cs.push(b.category);
  var c=options(el('select'),cs.map(function(x){return[x,x]}),b.category||cs[cs.length-1]),k=el('input',{type:'checkbox',checked:true}),m=msg(),pl=isNew?placeFields(b):null,id=isNew?uid():b.id,go;
@@ -211,7 +216,7 @@ function details(b,isNew){
   else busy(go,'editBook',[S.pin,id,f],function(){dlg.close();toast('Saved.')},m)}});
  openDlg(el('h2',{text:isNew?'Add a book':'Change details'}),field('Title',t),field('Author',a),field('Category',c),pl&&pl.ui,!isNew&&b.status!=='Sure'?el('label',{className:'tick'},k,'I have checked this book'):null,m,el('div',{className:'acts'},go,closeBtn('Cancel')))}
 function move(b){
- var to=placeFields({side:hasPlace(b)?b.side:'A',shelf:hasPlace(b)?b.shelf:1,row:hasPlace(b)?b.row:1}),m=msg(),go=el('button',{className:'main',text:'Move book',on:function(){busy(go,'moveBook',[S.pin,b.id,to.get()],function(){var n=S.books.filter(function(x){return x.id===b.id})[0];dlg.close();if(n)toast('Moved to '+code(n)+'.')},m)}});
+ var to=placeFields({side:hasPlace(b)?b.side:'',shelf:hasPlace(b)?b.shelf:1,row:hasPlace(b)?b.row:1}),m=msg(),go=el('button',{className:'main',text:'Move book',on:function(){busy(go,'moveBook',[S.pin,b.id,to.get()],function(){var n=S.books.filter(function(x){return x.id===b.id})[0];dlg.close();if(n)toast('Moved to '+code(n)+'.')},m)}});
  openDlg(el('h2',{text:'Move "'+b.title+'"'}),el('p',{text:'Now: '+where(b)}),to.ui,m,el('div',{className:'acts'},go,closeBtn('Cancel')))}
 function remove(b){
  var m=msg(),go=el('button',{className:'main bad',text:'Remove book',on:function(){busy(go,'removeBook',[S.pin,b.id],function(){dlg.close();var pin=S.pin,seen=shelf(b.side+b.shelf).seen;toast('Removed: '+b.title,hasPlace(b)?'Undo':null,function(){call('addBook',[pin,{id:uid(),side:b.side,shelf:b.shelf,row:b.row,seen:seen,position:b.position,title:b.title,author:b.author,category:b.category,status:b.status}],function(){toast('Put back.')})})},m)}});
@@ -229,7 +234,7 @@ function parse(txt){
   var c=s.split('|');if(c.length===10&&!c[0].trim()&&!c[9].trim())c=c.slice(1,9);c=c.map(function(x){return x.trim()});
   if(/^side$/i.test(c[0]))return;
   if(c.length!==8){bad.push('Line '+(n+1)+' has '+c.length+' parts, not 8: '+s.slice(0,60));return}
-  var num=function(x){return+(/\d+/.exec(x)||[0])[0]},b={id:uid(),side:c[0].replace(/side/i,'').trim().toUpperCase(),shelf:num(c[1]),row:num(c[2]),position:num(c[3]),title:c[4],author:c[5].replace(/^[-–—?]$/,''),category:c[6],status:({sure:'Sure',check:'Check',unreadable:'Unreadable'})[c[7].toLowerCase()]||'Check'};
+  var num=function(x){return+(/\d+/.exec(x)||[0])[0]},b={id:uid(),side:/^(g|library|gallery|knji.nica|galerija)/i.test(c[0])?'G':c[0].replace(/side/i,'').trim().toUpperCase(),shelf:num(c[1]),row:num(c[2]),position:num(c[3]),title:c[4],author:c[5].replace(/^[-–—?]$/,''),category:c[6],status:({sure:'Sure',check:'Check',unreadable:'Unreadable'})[c[7].toLowerCase()]||'Check'};
   var sk=b.side+b.shelf;if(S.shelves[sk]&&b.row>shelf(sk).rows){var w='Shelf '+sk+' has only '+rowsText(shelf(sk).rows)+' in the app, but the list uses R'+b.row+'. Check the row code, or set the number of rows first.';if(bad.indexOf(w)<0)bad.push(w);return}
   if(!hasPlace(b)||!b.position){bad.push('Line '+(n+1)+' has a place that does not exist: '+s.slice(0,60));return}
   if(!b.title&&b.status==='Sure')b.status='Check';
@@ -253,22 +258,22 @@ function importer(){
 /* ---- shelf rows ---- */
 function count(k){return rowOf(k).length}
 function shelfRows(note){
- var list=el('div',{className:'group'});['A','B'].forEach(function(s){for(var i=1;i<=SH[s];i++)(function(k){
+ var list=el('div',{className:'group'});['A','B','G'].forEach(function(s){for(var i=1;i<=SH[s];i++)(function(k){
   var n=shelf(k).rows,parts=[];for(var r=1;r<=n;r++)parts.push('R'+r+': '+count(k+'-R'+r));
-  list.append(el('div',{className:'srow'},el('div',{},el('b',{text:k+', '+rowsText(n)}),el('small',{text:'Books in '+parts.join(', ')})),
-   el('button',{text:'−','aria-label':'Remove the back row of '+k,disabled:n<=1,on:function(){planRemove(k)}}),el('button',{text:'+','aria-label':'Add a front row to '+k,disabled:n>=9,on:function(){planAdd(k)}})))})(s+i)});
+  list.append(el('div',{className:'srow'},el('div',{},el('b',{text:shelfName(k)+', '+rowsText(n)}),el('small',{text:'Books in '+parts.join(', ')})),
+   el('button',{text:'−','aria-label':'Remove the back row of '+shelfName(k),disabled:n<=1,on:function(){planRemove(k)}}),el('button',{text:'+','aria-label':'Add a front row to '+shelfName(k),disabled:n>=9,on:function(){planAdd(k)}})))})(s+i)});
  openDlg(el('h2',{text:'Shelf rows'}),note?el('p',{className:'msg'+(/^Done/.test(note)?' ok':''),role:'status',text:note}):null,el('p',{text:'+ adds an empty row at the front. − removes the back row, if it is empty.'}),list)}
 function rowPlan(title,items,extra,label,k,add,done){
  var m=msg(),seen=shelf(k).seen,ul=el('ul',{className:'plan'}),go=el('button',{className:'main',text:label,on:function(){busy(go,'changeRows',[S.pin,k[0],+k[1],add,seen],function(){shelfRows(done)},m)}});items.forEach(function(x){ul.append(el('li',{text:x}))});
  openDlg(el('h2',{text:title}),ul,extra?el('p',{className:'msg',text:extra}):null,m,el('div',{className:'acts'},go,el('button',{text:'Cancel',on:function(){shelfRows()}})))}
 function planAdd(k){
  var n=shelf(k).rows,it=['A new empty row goes at the front and becomes R1.'],all=0,ex;for(var r=1;r<=n;r++){var c=count(k+'-R'+r);all+=c;if(c&&!ex)ex=rowOf(k+'-R'+r)[0];it.push('R'+r+' ('+plural(c)+') becomes R'+(r+1)+'.')}
- it.push('Shelf '+k+' goes from '+rowsText(n)+' to '+rowsText(n+1)+'.');
+ it.push((k[0]==='G'?shelfName(k):'Shelf '+k)+' goes from '+rowsText(n)+' to '+rowsText(n+1)+'.');
  if(ex)it.push(plural(all)+(all===1?' gets a new place code':' get new place codes')+'. Example: '+code(ex)+' becomes '+code({side:ex.side,shelf:ex.shelf,row:ex.row+1,position:ex.position})+'. Position numbers stay the same.');
- rowPlan('Add a front row to '+k+'?',it,'Lists or photo slips for '+k+' that you have not imported yet still use the old row numbers. Correct them before importing.','Add front row',k,true,'Done. '+k+' now has '+rowsText(n+1)+'. R1 is the new empty front row.')}
+ rowPlan('Add a front row to '+shelfName(k)+'?',it,'Lists or photo slips for '+k+' that you have not imported yet still use the old row numbers. Correct them before importing.','Add front row',k,true,'Done. '+shelfName(k)+' now has '+rowsText(n+1)+'. R1 is the new empty front row.')}
 function planRemove(k){
  var n=shelf(k).rows,c=count(k+'-R'+n);if(c){shelfRows(k+'-R'+n+' still has '+plural(c)+'. Move '+(c===1?'it':'them')+' to another row first, then try again. Nothing was changed.');return}
- rowPlan('Remove the back row of '+k+'?',['R'+n+' is empty and will be removed.','Shelf '+k+' goes from '+rowsText(n)+' to '+rowsText(n-1)+'.','No books are moved or deleted.'],'','Remove back row',k,false,'Done. '+k+' now has '+rowsText(n-1)+'.')}
+ rowPlan('Remove the back row of '+shelfName(k)+'?',['R'+n+' is empty and will be removed.',(k[0]==='G'?shelfName(k):'Shelf '+k)+' goes from '+rowsText(n)+' to '+rowsText(n-1)+'.','No books are moved or deleted.'],'','Remove back row',k,false,'Done. '+shelfName(k)+' now has '+rowsText(n-1)+'.')}
 function rename(c){var i=el('input',{value:c}),m=msg(),go=el('button',{className:'main',text:'Rename',on:function(){busy(go,'renameCategory',[S.pin,c,i.value],function(){dlg.close();visit('Categories',{open:i.value.trim()})},m)}});openDlg(el('h2',{text:'Rename category'}),field('Name',i),m,el('div',{className:'acts'},go,closeBtn('Cancel')))}
 
 /* ---- screens ---- */
@@ -280,28 +285,34 @@ function finder(ph){
  var q=el('input',{id:'q',type:'search',value:S.q,placeholder:ph,autocomplete:'off',autocapitalize:'off',spellcheck:false,enterKeyHint:'search','aria-label':ph}),x=el('button',{'aria-label':'Clear search',hidden:!S.q,on:function(){q.value=S.q='';x.hidden=true;drawResults();q.focus()}},icon('x'));
  q.addEventListener('input',function(){S.q=q.value;x.hidden=!S.q;drawResults()});q.addEventListener('keydown',function(e){if(e.key==='Enter')q.blur()});
  results=el('div');return el('div',{className:'find'},el('div',{},icon('search'),q,x))}
+function count2(st){return S.books.filter(function(b){return storeOf(b)===st}).length}
+function places(){
+ var w=el('div',{className:'places',role:'group','aria-label':'Where to look'});['C','G'].forEach(function(k){w.append(el('button',{'aria-pressed':String(S.store===k),'aria-label':STORE[k].name+', '+plural(count2(k)),on:function(e){S.store=k;store('bf_store',k);[].forEach.call(w.children,function(b){b.setAttribute('aria-pressed',String(b===e.currentTarget))});drawResults()}},icon(STORE[k].icon),el('span',{},el('b',{text:STORE[k].name}),el('small',{text:plural(count2(k))}))))});return w}
 function closet(){
- var w=el('div'),seg=el('div',{className:'seg',role:'group','aria-label':'Side of the closet'}),box=el('div');
- function fill(){box.replaceChildren();for(var i=1;i<=SH[S.side];i++)(function(k,i){var all=S.books.filter(function(b){return b.side+b.shelf===k&&hasPlace(b)}),n=shelf(k).rows,r=1;while(r<n&&!count(k+'-R'+r))r++;
-  box.append(el('section',{className:'shelf'},el('button',{className:'more-h','aria-label':'Side '+S.side+', shelf '+i+', '+plural(all.length),on:function(){visit('Search',{row:k+'-R'+r})}},el('span',{},el('b',{text:'Shelf '+i}),el('small',{text:plural(all.length)+(n>1?' in '+n+' rows':'')})),icon('go','go')),all.length?spines(rowOf(k+'-R'+r),null,true):el('p',{className:'none',text:'No books here yet.'})))})(S.side+i,i)}
- ['A','B'].forEach(function(s){seg.append(el('button',{text:'Side '+s,'aria-pressed':String(S.side===s),on:function(e){S.side=s;[].forEach.call(seg.children,function(b){b.setAttribute('aria-pressed',String(b===e.currentTarget))});fill()}}))});fill();w.append(seg,box);return w}
+ var w=el('div'),seg=el('div',{className:'seg',role:'group','aria-label':'Side of the closet'}),box=el('div'),lib=S.store==='G';
+ function fill(){var sd=lib?'G':S.side;box.replaceChildren();for(var i=1;i<=SH[sd];i++)(function(k,i){var all=S.books.filter(function(b){return b.side+b.shelf===k&&hasPlace(b)}),n=shelf(k).rows,r=1;while(r<n&&!count(k+'-R'+r))r++;
+  box.append(el('section',{className:'shelf'},el('button',{className:'more-h','aria-label':sideName(sd)+', shelf '+i+', '+plural(all.length),on:function(){visit('Search',{row:k+'-R'+r})}},el('span',{},el('b',{text:'Shelf '+i}),el('small',{text:plural(all.length)+(n>1?' in '+n+' rows':'')})),icon('go','go')),all.length?spines(rowOf(k+'-R'+r),null,true):el('p',{className:'none',text:'No books here yet.'})))})(sd+i,i)}
+ ['A','B'].forEach(function(s){seg.append(el('button',{text:'Side '+s,'aria-pressed':String(S.side===s),on:function(e){S.side=s;[].forEach.call(seg.children,function(b){b.setAttribute('aria-pressed',String(b===e.currentTarget))});fill()}}))});fill();if(!lib)w.append(seg);w.append(box);return w}
 function drawResults(){
  if(!results)return;results.replaceChildren();var q=S.q.trim();
- if(!S.books.length){results.append(el('p',{className:'empty',text:!S.loaded?(S.error?'':'Loading your books…'):'No books yet. Open Manage, unlock editing, then choose Import list.'}));return}
- if(!q&&!S.cat){results.append(closet());var lost=S.books.filter(function(b){return !hasPlace(b)});if(lost.length)results.append(el('h2',{text:'Without a place'}),cards(lost));return}
+ if(!S.books.length){results.append(el('p',{className:'empty',text:!S.loaded?(S.error?'':'Loading your books\u2026'):'No books yet. Open Manage, unlock editing, then choose Import list.'}));return}
+ if(!q&&!S.cat){results.append(closet());var lost=S.books.filter(function(b){return !hasPlace(b)});if(lost.length&&S.store==='C')results.append(el('h2',{text:'Without a place'}),cards(lost));return}
  var r=search(S.q),cs=S.cat||fold(q).length<3?[]:S.cats.filter(function(c){return(' '+fold(c)).indexOf(' '+fold(q))>=0});
  if(cs.length){results.append(el('h2',{text:cs.length===1?'Category':'Categories'}));var g=group();cs.forEach(function(c){g.append(catCell(c))});results.append(g)}
- if(r.hits.length)results.append(q?el('h2',{role:'status',text:r.hits.length===1?'You have this book':plural(r.hits.length)+' found'}):'',cards(r.hits));
- else if(!q)results.append(el('p',{className:'empty',text:'No books in this category yet.'}));
- else if(!cs.length||r.near&&r.near.length){results.append(el('h2',{role:'status',text:'Not in your closet'}));if(r.near&&r.near.length)results.append(el('p',{className:'sub',text:'Did you mean one of these?'}),cards(r.near));else results.append(el('p',{className:'sub',text:'Try fewer words, or only the author\u2019s last name.'}))}}
+ if(S.cat){if(r.hits.length){if(q)results.append(el('h2',{role:'status',text:plural(r.hits.length)+' found'}));results.append(cards(r.hits));return}if(!q){results.append(el('p',{className:'empty',text:'No books in this category yet.'}));return}}
+ else if(r.hits.length){
+  var me=STORE[S.store],ot=STORE[S.store==='C'?'G':'C'],here=r.hits.filter(function(b){return storeOf(b)===S.store}),there=r.hits.filter(function(b){return storeOf(b)!==S.store});
+  if(here.length)results.append(el('h2',{role:'status',text:here.length===1?'In '+me.the:plural(here.length)+' in '+me.the}),cards(here));
+  if(there.length)results.append(el('h2',{role:'status',text:here.length?'Also in '+ot.the:'Not in '+me.the+', but in '+ot.the}),cards(there));return}
+ if(!cs.length||r.near&&r.near.length){results.append(el('h2',{role:'status',text:S.cat?'Not in this category':'You don\u2019t have this book'}));if(r.near&&r.near.length)results.append(el('p',{className:'sub',style:'margin:0 0 12px',text:'Did you mean one of these?'}),cards(r.near));else results.append(el('p',{className:'sub',text:'Try fewer words, or only the author\u2019s last name.'}))}}
 function catCell(c){var n=S.books.filter(function(b){return b.category===c}).length;return el('button',{className:'cell',on:function(){visit('Categories',{open:c})}},el('span',{className:'dot',style:'background:'+color(c)}),el('span',{text:c}),el('span',{className:'num',text:n}),icon('go','go'))}
 function tile(c){var n=S.books.filter(function(b){return b.category===c}).length;return el('button',{className:'tile',style:'--c:'+color(c),on:function(){visit('Categories',{open:c})}},el('b',{text:c}),el('span',{text:plural(n)}))}
 var V={
  Search:function(v){
-  if(S.row){var k=S.row.split('-')[0],n=shelf(k).rows,r=Math.min(+S.row.split('R')[1],n),l=rowOf(k+'-R'+r);v.append(head('Side '+k[0]+', shelf '+k[1],n>1?null:plural(l.length),'Closet'));
+  if(S.row){var k=S.row.split('-')[0],n=shelf(k).rows,r=Math.min(+S.row.split('R')[1],n),l=rowOf(k+'-R'+r);v.append(head(sideName(k[0])+', shelf '+k[1],n>1?null:plural(l.length),STORE[k[0]==='G'?'G':'C'].name));
    if(n>1){var seg=el('div',{className:'seg two',role:'group','aria-label':'Row'});for(var i=1;i<=n;i++)(function(i){seg.append(el('button',{'aria-pressed':String(i===r),on:function(){S.row=k+'-R'+i;draw(true)}},rown(i,n),el('small',{text:plural(count(k+'-R'+i))})))})(i);v.append(seg)}
    if(l.length)v.append(spines(l),el('div',{className:'gap'}),cards(l));else v.append(el('p',{className:'empty',text:'This row is empty.'}));return}
-  v.append(head('Books',S.books.length?plural(S.books.length)+' in your closet':null),finder('Title or author'),install(),results);drawResults()},
+  v.append(head('Books',S.books.length?plural(S.books.length)+' in total':null),finder('Title or author'),install(),places(),results);drawResults()},
  Categories:function(v){
   var d=S.books.filter(function(b){return copies(b).length>1}),titles=Object.keys(S.twins).filter(function(k){return S.twins[k].length>1}).length;
   if(S.dup){v.append(head('More than one copy',titles+(titles===1?' title, ':' titles, ')+plural(d.length),'Categories'));if(d.length)v.append(cards(d.sort(function(a,b){return twin(a).localeCompare(twin(b))})));return}
@@ -329,7 +340,7 @@ function draw(force){
 function scrolled(){$('bar').classList.toggle('on',scrollY>38)}
 addEventListener('scroll',scrolled,{passive:true});
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-seen>60000&&!dlg.open)load()});
-S.pin=store('bf_pin')||'';try{var c=JSON.parse(store('bf_data'));if(c&&c.shelves){last=store('bf_data');S.shelves=c.shelves;S.books=c.books;S.cats=c.categories;index()}}catch(e){}
+S.pin=store('bf_pin')||'';if(store('bf_store')==='G')S.store='G';try{var c=JSON.parse(store('bf_data'));if(c&&c.shelves){last=store('bf_data');S.shelves=c.shelves;S.books=c.books;S.cats=c.categories;index()}}catch(e){}
 draw();load();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 })();
