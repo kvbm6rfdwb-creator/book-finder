@@ -1,10 +1,10 @@
 /*
-  HOME BOOK FINDER - version 6 (works with the app on GitHub)
+  HOME BOOK FINDER - version 7 (closet and library)
   Paste this whole file into Extensions > Apps Script in your Google Sheet.
   You never need to edit anything below.
 */
 var HEAD = ['ID', 'Side', 'Shelf', 'Row', 'Position', 'Title', 'Author', 'Category', 'Status'];
-var SHELVES = { A: 3, B: 4 };
+var SHELVES = { A: 3, B: 4, G: 4 }; // closet sides A and B, library in the gallery G
 var MAX_ROWS = 9;
 var SHELF_HEAD = ['Side', 'Shelf', 'Rows', 'Changes'];
 var DEFAULT_CATEGORIES = ['Hrvatska knji\u017eevnost', 'Strana knji\u017eevnost', 'Krimi\u0107i i trileri', 'Fantastika i SF',
