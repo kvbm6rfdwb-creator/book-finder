@@ -1,5 +1,5 @@
 /* Lets the app open without internet. Always tries the newest version first. */
-var CACHE = 'book-finder-2';
+var CACHE = 'book-finder-3';
 var FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) {

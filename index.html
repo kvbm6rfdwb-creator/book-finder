@@ -74,6 +74,7 @@ label.tick{display:flex;gap:12px;align-items:center;color:var(--ink);font-size:1
 .tile{position:relative;overflow:hidden;min-height:112px;border-radius:22px;padding:14px 16px;text-align:left;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:linear-gradient(155deg,transparent,rgba(0,0,0,.32)),var(--c)}
 .tile b{font-size:1.02rem;line-height:1.18;letter-spacing:-.012em;font-weight:700;overflow-wrap:break-word;position:relative}.tile span{font-size:.86rem;font-weight:500;position:relative}
 .tile:after{content:"";position:absolute;right:12px;bottom:-6px;width:46px;height:52px;opacity:.26;background:linear-gradient(#fff,#fff) 0 100%/11px 38px no-repeat,linear-gradient(#fff,#fff) 15px 100%/11px 50px no-repeat,linear-gradient(#fff,#fff) 30px 100%/11px 30px no-repeat}
+.in .msg b{display:block}.in .msg p{margin:4px 0 10px}.in .msg select{color:var(--ink)}
 .hint{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:22px;padding:14px;margin:4px 0 14px}.hint img{border-radius:12px;flex:none}.hint div{flex:1}.hint b{font-weight:600}.hint p{margin:2px 0 0;color:var(--soft);font-size:.9rem}.hint div button{min-height:44px;margin-top:8px;background:var(--accent);color:var(--on)}
 .place{display:flex;gap:20px;align-items:center;margin:18px 0 0;background:var(--card);border-radius:24px;padding:20px}
 .place strong{display:block;font-size:1.5rem;line-height:1.12;letter-spacing:-.022em;margin-bottom:8px}.place p{margin:3px 0;font-size:1.04rem}
@@ -197,7 +198,7 @@ function show(id){
  var tw=copies(b).filter(function(x){return x.id!==b.id});if(tw.length){others=group();tw.forEach(function(x){others.append(el('button',{className:'cell',on:function(){show(x.id)}},cover(x),el('span',{text:where(x,true)}),icon('go','go')))});others=el('div',{},el('h3',{text:tw.length===1?'The other copy':'The other copies'}),others,el('div',{className:'gap'}))}
  openDlg(el('h2',{text:b.title}),el('p',{className:'sub',text:b.author||'Author unknown'}),copies(b).length>1?el('span',{className:'tag copies',text:'You have '+copiesText(copies(b).length)}):null,b.status!=='Sure'&&S.pin?el('span',{className:'tag',text:b.status==='Check'?'To check':'Unreadable'}):null,place,tip,strip?spines(strip,b.id):null,others,
   el('div',{className:'group'},el('button',{className:'cell',on:function(){dlg.close();visit('Categories',{open:b.category})}},el('span',{className:'dot',style:'background:'+color(b.category)}),el('span',{text:b.category}),icon('go','go'))),m,
-  S.pin?el('div',{className:'acts'},b.status==='Check'?(ok=el('button',{className:'main',text:'It is correct',on:function(){busy(ok,'editBook',[S.pin,b.id,{title:b.title,author:b.author,category:b.category,status:'Sure'}],function(){dlg.close();toast('Marked as correct.')},m)}})):null,
+  S.pin?el('div',{className:'acts'},b.status==='Check'?(ok=el('button',{className:'main',text:'It is correct',on:function(){if(noCat(b.category)){details(b);return}busy(ok,'editBook',[S.pin,b.id,{title:b.title,author:b.author,category:b.category,status:'Sure'}],function(){dlg.close();toast('Marked as correct.')},m)}})):null,
    el('div',{className:'group'},cell('pen','Change details',function(){details(b)},{c:'#2f67b8'}),cell('move','Move',function(){move(b)},{c:'#b0620a'}),cell('bin','Remove',function(){remove(b)},{bad:1,c:'#c4303c'}))):null);
 }
 function placeFields(b){
@@ -206,15 +207,23 @@ function placeFields(b){
  function rows(v){var n=(sh[s.value+h.value]||{rows:1}).rows,a=[];r.replaceChildren();for(var i=1;i<=n;i++)a.push([i,n===1?'1':i===1?'1 front':i===n?i+' back':String(i)]);options(r,a,Math.min(v,n))}
  fill(b.shelf||1);s.addEventListener('change',function(){fill(h.value)});h.addEventListener('change',function(){rows(r.value)});
  return{ui:el('div',{},field('Place',s),el('div',{className:'three'},field('Shelf from top',h),field('Row',r)),field('Position from the left',p)),get:function(){return{side:s.value,shelf:+h.value,row:+r.value,position:+p.value||0,seen:(sh[s.value+h.value]||{}).seen}}}}
+/* Category picker: an existing one or a new one, never "Ostalo" */
+function noCat(c){return !c||/^(ostalo|needs a category)$/i.test(c.trim())}
+function catPicker(val){
+ var s=options(el('select'),(noCat(val)?[['','Choose a category']]:[]).concat(S.cats.map(function(x){return[x,x]}),[['+','New category\u2026']]),noCat(val)?'':val),i=el('input',{autocomplete:'off',maxLength:60}),f=field('Name of the new category',i);
+ if(!noCat(val)&&S.cats.indexOf(val)<0){s.prepend(el('option',{value:val,text:val}));s.value=val}
+ f.hidden=true;s.addEventListener('change',function(){f.hidden=s.value!=='+';if(!f.hidden)i.focus()});
+ return{ui:el('div',{},field('Category',s),f),get:function(){return s.value==='+'?i.value.trim():s.value}}}
 function details(b,isNew){
- var t=el('input',{value:b.title||'',autocomplete:'off'}),a=el('input',{value:b.author||'',autocomplete:'off'}),cs=S.cats.slice();if(b.category&&cs.indexOf(b.category)<0)cs.push(b.category);
- var c=options(el('select'),cs.map(function(x){return[x,x]}),b.category||cs[cs.length-1]),k=el('input',{type:'checkbox',checked:true}),m=msg(),pl=isNew?placeFields(b):null,id=isNew?uid():b.id,go;
+ var t=el('input',{value:b.title||'',autocomplete:'off'}),a=el('input',{value:b.author||'',autocomplete:'off'});
+ var c=catPicker(b.category),k=el('input',{type:'checkbox',checked:true}),m=msg(),pl=isNew?placeFields(b):null,id=isNew?uid():b.id,go;
  go=el('button',{className:'main',text:isNew?'Add book':'Save',on:function(){
   if(!t.value.trim()){m.textContent='Please type a title.';m.hidden=false;return}
-  var f={id:id,title:t.value,author:a.value,category:c.value,status:!isNew&&b.status!=='Sure'&&!k.checked?b.status:'Sure'};
+  if(noCat(c.get())){m.textContent='Please choose a category, or create a new one.';m.hidden=false;return}
+  var f={id:id,title:t.value,author:a.value,category:c.get(),status:!isNew&&b.status!=='Sure'&&!k.checked?b.status:'Sure'};
   if(isNew){var w=pl.get();for(var i in w)f[i]=w[i];store('bf_last',JSON.stringify({side:w.side,shelf:w.shelf,row:w.row}));busy(go,'addBook',[S.pin,f],function(){dlg.close();toast('Added: '+f.title.trim())},m)}
   else busy(go,'editBook',[S.pin,id,f],function(){dlg.close();toast('Saved.')},m)}});
- openDlg(el('h2',{text:isNew?'Add a book':'Change details'}),field('Title',t),field('Author',a),field('Category',c),pl&&pl.ui,!isNew&&b.status!=='Sure'?el('label',{className:'tick'},k,'I have checked this book'):null,m,el('div',{className:'acts'},go,closeBtn('Cancel')))}
+ openDlg(el('h2',{text:isNew?'Add a book':'Change details'}),field('Title',t),field('Author',a),c.ui,pl&&pl.ui,!isNew&&b.status!=='Sure'?el('label',{className:'tick'},k,'I have checked this book'):null,m,el('div',{className:'acts'},go,closeBtn('Cancel')))}
 function move(b){
  var to=placeFields({side:hasPlace(b)?b.side:'',shelf:hasPlace(b)?b.shelf:1,row:hasPlace(b)?b.row:1}),m=msg(),go=el('button',{className:'main',text:'Move book',on:function(){busy(go,'moveBook',[S.pin,b.id,to.get()],function(){var n=S.books.filter(function(x){return x.id===b.id})[0];dlg.close();if(n)toast('Moved to '+code(n)+'.')},m)}});
  openDlg(el('h2',{text:'Move "'+b.title+'"'}),el('p',{text:'Now: '+where(b)}),to.ui,m,el('div',{className:'acts'},go,closeBtn('Cancel')))}
@@ -228,7 +237,7 @@ function askPin(){
  openDlg(el('h2',{text:'Unlock editing'}),f);i.focus()}
 /* ---- import ---- */
 function parse(txt){
- var out=[],bad=[],warn=[],seen={};
+ var out=[],bad=[],warn=[],seen={},unk={};
  txt.split(/\r?\n/).forEach(function(line,n){
   var s=line.trim();if(!s||/^```/.test(s)||/^\|?[\s:|-]+$/.test(s))return;
   var c=s.split('|');if(c.length===10&&!c[0].trim()&&!c[9].trim())c=c.slice(1,9);c=c.map(function(x){return x.trim()});
@@ -238,10 +247,10 @@ function parse(txt){
   var sk=b.side+b.shelf;if(S.shelves[sk]&&b.row>shelf(sk).rows){var w='Shelf '+sk+' has only '+rowsText(shelf(sk).rows)+' in the app, but the list uses R'+b.row+'. Check the row code, or set the number of rows first.';if(bad.indexOf(w)<0)bad.push(w);return}
   if(!hasPlace(b)||!b.position){bad.push('Line '+(n+1)+' has a place that does not exist: '+s.slice(0,60));return}
   if(!b.title&&b.status==='Sure')b.status='Check';
-  var k=S.cats.filter(function(x){return fold(x)===fold(b.category)})[0];if(!k){warn.push('Unknown category "'+b.category+'" (line '+(n+1)+') becomes Ostalo.');k='Ostalo'}b.category=k;out.push(b);(seen[key(b)]=seen[key(b)]||[]).push(b.position)});
+  var k=S.cats.filter(function(x){return fold(x)===fold(b.category)})[0];if(!k){k=noCat(b.category)?'':b.category;(unk[k]=unk[k]||[]).push(b)}b.category=k;out.push(b);(seen[key(b)]=seen[key(b)]||[]).push(b.position)});
  Object.keys(seen).forEach(function(k){var p=seen[k].slice().sort(function(a,b){return a-b}),have=rowOf(k).length,miss=[],dup=[];for(var i=1;i<p.length;i++){if(p[i]===p[i-1])dup.push(p[i]);for(var j=p[i-1]+1;j<p[i];j++)miss.push(j)}
   if(dup.length)warn.push(k+': position '+dup.join(', ')+' appears twice.');if(miss.length)warn.push(k+': position '+miss.join(', ')+' is missing.');if(p[0]!==1&&p[0]!==have+1)warn.push(k+': the list starts at position '+p[0]+', but the app has '+plural(have)+' in this row.')});
- return{books:out,bad:bad,warn:warn,rows:seen}}
+ return{books:out,bad:bad,warn:warn,rows:seen,unk:unk}}
 function importer(){
  var t=el('textarea',{placeholder:'A|3|R2|01|Title|Author|Category|Sure',spellcheck:false}),m=msg(),res=el('div');
  function preview(){var r=parse(t.value),seen={},ks=Object.keys(r.rows).sort(),old=ks.filter(function(k){return rowOf(k).length}),im=msg(),mode='';res.replaceChildren();
@@ -251,7 +260,10 @@ function importer(){
   if(r.bad.length){res.append(el('p',{text:'Nothing was imported. Fix the lines above and check again.'}));return}
   res.append(el('h2',{text:plural(r.books.length)+' ready'}));ks.forEach(function(k){res.append(el('p',{text:k+': '+plural(r.rows[k].length)+(rowOf(k).length?' (the app already has '+rowOf(k).length+')':'')}))});
   res.append(el('p',{text:r.books.filter(function(b){return b.status!=='Sure'}).length+' to check later. First: "'+r.books[0].title+'". Last: "'+r.books[r.books.length-1].title+'".'}));
-  function b(tx,rep,cl){var x=el('button',{className:cl,text:tx,on:function(){busy(x,'importBooks',[S.pin,r.books,rep,seen],function(){dlg.close();toast(plural(r.books.length)+' imported.')},im)}});return x}
+  var picks=[];Object.keys(r.unk).forEach(function(c){var l=r.unk[c],s=options(el('select'),[['','Choose\u2026']].concat(c?[['+','Create "'+c+'" as a new category']]:[],S.cats.map(function(x){return[x,x]})),'');
+   picks.push({s:s,c:c,l:l});res.append(el('div',{className:'msg'},el('b',{text:c?'"'+c+'" is not one of your categories':plural(l.length)+' without a category'}),el('p',{text:plural(l.length)+': '+l.slice(0,3).map(function(x){return x.title}).join(', ')+(l.length>3?'\u2026':'')}),s))});
+  function sorted(){var ok=picks.every(function(p){return p.s.value});if(ok)picks.forEach(function(p){p.l.forEach(function(x){x.category=p.s.value==='+'?p.c:p.s.value})});else{im.textContent='First choose a category for every group above.';im.hidden=false}return ok}
+  function b(tx,rep,cl){var x=el('button',{className:cl,text:tx,on:function(){if(!sorted())return;busy(x,'importBooks',[S.pin,r.books,rep,seen],function(){dlg.close();toast(plural(r.books.length)+' imported.')},im)}});return x}
   res.append(im,old.length?el('div',{className:'acts'},b('Add after the existing books',false,'main'),b('Replace all books in '+old.join(', '),true,'bad')):el('div',{className:'acts'},b('Import '+plural(r.books.length),false,'main')))}
  t.addEventListener('input',function(){res.replaceChildren()});
  openDlg(el('h2',{text:'Import a list'}),field('Paste the list from Claude',t),m,el('div',{className:'acts'},el('button',{className:'main',text:'Check list',on:preview}),closeBtn('Cancel')),res)}
